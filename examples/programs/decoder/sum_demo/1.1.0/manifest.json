@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "kind": "decoder",
+  "id": "sum_demo",
+  "version": "1.1.0",
+  "name": "Repetition · LLR sum",
+  "families": [
+    "x_repeat"
+  ],
+  "max_list_size": 1,
+  "parameters": [
+    {
+      "key": "clip",
+      "type": "number",
+      "min": 0.01,
+      "max": 10000,
+      "default": 100,
+      "label": "LLR 限幅",
+      "label_en": "LLR clipping"
+    },
+    {
+      "key": "weights",
+      "type": "number_array",
+      "min": 0.01,
+      "max": 10,
+      "default": [
+        1.0
+      ],
+      "label": "合并权重",
+      "label_en": "Combining weights",
+      "max_length": 256
+    }
+  ],
+  "test_code": {
+    "family": "x_repeat",
+    "N": 7,
+    "K": 1,
+    "definition": {
+      "repetitions": 7
+    },
+    "systematic_positions": [
+      0
+    ]
+  },
+  "batch": "numpy-v1",
+  "outputs": [
+    {
+      "key": "margin",
+      "label": "绝对判决裕量",
+      "label_en": "Absolute decision margin",
+      "type": "number",
+      "reduce": "mean",
+      "unit": "LLR"
+    }
+  ]
+}

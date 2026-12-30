@@ -1,0 +1,18 @@
+{
+  "api": 1,
+  "kind": "waveform",
+  "id": "bpsk_iq_demo",
+  "version": "1.0.0",
+  "name": "I/Q BPSK",
+  "batch": "numpy-v1",
+  "parameters": [],
+  "outputs": [
+    {
+      "key": "swing",
+      "type": "number",
+      "reduce": "mean",
+      "label": "峰值幅度",
+      "label_en": "Peak amplitude"
+    }
+  ]
+}

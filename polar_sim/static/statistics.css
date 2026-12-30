@@ -1,0 +1,23 @@
+.statistics-block { background:#f7faff; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px; min-width:0; }
+.statistics-block summary,.role-views summary { color:#264d86; font-weight:600; cursor:pointer; }
+.metric-tags { display:flex; gap:5px; flex-wrap:wrap; margin:10px 0; }
+.metric-tags span { min-width:0; padding:3px 8px; font-size:12px; color:#254c7e; background:#e9effb; border-radius:6px; overflow-wrap:anywhere; }
+#stats-dialog { width:min(670px,calc(100vw - 24px)); }
+#stats-dialog :is(.dialog-body,strong,small,div,span,label), .gate-result { min-width:0; overflow-wrap:anywhere; }
+.stats-filter { display:grid; grid-template-columns:1fr minmax(112px,32%); gap:12px; }
+.stats-filter input,.stats-filter select { width:100%; }
+.stats-summary,.stat-row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:9px 0; }
+.stats-summary { flex-wrap:wrap; }
+.stat-row { border-top:1px solid #e2e9f3; align-items:center; font-size:13px; }
+.stat-row>div { flex:1 1 0; }
+.stat-row>div:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.stat-row small,.gate-result small { display:block; color:var(--muted); margin-top:2px; }
+.stat-row small.part { color:#975e06; }
+.role-views { padding:9px 12px; border-radius:8px; background:#f4f7fe; }
+.role-views .actions { margin:10px 0; }
+.gate-result { padding:12px; border:1px solid #bcded0; background:#f2faf7; border-radius:9px; margin-bottom:10px; color:#16634d; }
+@media(max-width:475px){
+    .stats-filter { grid-template-columns:minmax(0,1fr); gap:0; }
+    #stats-dialog .dialog-body { padding:13px; }
+    .role-views .actions { flex-wrap:wrap; }
+}

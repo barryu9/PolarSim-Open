@@ -1,0 +1,29 @@
+{
+  "api": 1,
+  "kind": "channel",
+  "id": "iq_noise_demo",
+  "version": "1.0.0",
+  "name": "I/Q noise",
+  "interface": "iq-v1",
+  "batch": "numpy-v1",
+  "parameters": [
+    {
+      "key": "scale",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "default": 1,
+      "label": "噪声功率倍数",
+      "label_en": "Noise power scale"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "noise",
+      "type": "number",
+      "reduce": "mean",
+      "label": "实测噪声功率",
+      "label_en": "Measured noise power"
+    }
+  ]
+}

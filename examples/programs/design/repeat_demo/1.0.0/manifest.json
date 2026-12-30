@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "kind": "design",
+  "id": "repeat_demo",
+  "version": "1.0.0",
+  "name": "Repetition",
+  "families": [
+    "x_repeat"
+  ],
+  "parameters": [
+    {
+      "key": "length",
+      "type": "integer",
+      "min": 2,
+      "max": 2048,
+      "default": 7,
+      "label": "重复长度",
+      "label_en": "Repetitions"
+    }
+  ]
+}

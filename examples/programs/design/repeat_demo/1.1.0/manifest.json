@@ -1,0 +1,31 @@
+{
+  "api": 1,
+  "kind": "design",
+  "id": "repeat_demo",
+  "version": "1.1.0",
+  "name": "Repetition",
+  "families": [
+    "x_repeat"
+  ],
+  "parameters": [
+    {
+      "key": "length",
+      "type": "integer",
+      "min": 2,
+      "max": 2048,
+      "default": 9,
+      "label": "重复长度",
+      "label_en": "Repetitions"
+    }
+  ],
+  "batch": "numpy-v1",
+  "outputs": [
+    {
+      "key": "distance",
+      "label": "最小距离",
+      "label_en": "Minimum distance",
+      "type": "integer",
+      "unit": "bits"
+    }
+  ]
+}

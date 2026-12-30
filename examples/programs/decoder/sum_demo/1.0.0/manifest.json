@@ -1,0 +1,33 @@
+{
+  "api": 1,
+  "kind": "decoder",
+  "id": "sum_demo",
+  "version": "1.0.0",
+  "name": "Repetition · LLR sum",
+  "families": [
+    "x_repeat"
+  ],
+  "max_list_size": 1,
+  "parameters": [
+    {
+      "key": "clip",
+      "type": "number",
+      "min": 0.01,
+      "max": 10000,
+      "default": 100,
+      "label": "LLR 限幅",
+      "label_en": "LLR clipping"
+    }
+  ],
+  "test_code": {
+    "family": "x_repeat",
+    "N": 7,
+    "K": 1,
+    "definition": {
+      "repetitions": 7
+    },
+    "systematic_positions": [
+      0
+    ]
+  }
+}

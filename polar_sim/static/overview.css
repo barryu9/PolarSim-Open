@@ -1,0 +1,261 @@
+/* Overview layout and live instrumentation. */
+#dashboard {
+    --ov-line: #dce2e5;
+    --ov-muted: #5d6975;
+    --ov-ink: #202f3c;
+    --ov-blue: #335cb9;
+    --ov-navy: #192b3b;
+    container-type: inline-size;
+}
+#dashboard .overview-top {
+    display: grid;
+    grid-template-columns: minmax(0,1.85fr) minmax(236px,1fr);
+    gap: 16px;
+}
+#dashboard :is(.overview-trend,.overview-server,.overview-kpi,.overview-sequences) {
+    border-radius: 15px;
+    min-width: 0;
+}
+#dashboard :is(.overview-server,.overview-kpi,.overview-sequences) {
+    background: #fff;
+    border: 1px solid var(--ov-line);
+    color: var(--ov-ink);
+}
+#dashboard .overview-trend {
+    display: flex;
+    flex-direction: column;
+    color: #f4f7f7;
+    background: linear-gradient(115deg, var(--ov-navy), #1d3242);
+    padding: 20px 24px 16px;
+}
+#dashboard :is(.overview-trend-top,.overview-section-title,.overview-gauge>div,.overview-kpi>div) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+#dashboard :is(.overview-top,.overview-sequences) h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 650;
+}
+#dashboard .overview-trend h2 {
+    color: #f5f7f8;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+#dashboard .overview-trend h2 svg { width: 20px; height: 20px; color: #c4f06c; }
+#dashboard .overview-range {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 2px;
+    background: #142433;
+    border: 1px solid #42535e;
+    border-radius: 7px;
+}
+#dashboard .overview-range button {
+    margin: 0;
+    min-height: 27px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 3px 8px;
+    color: #b8c5cf;
+    font-size: 12px;
+    white-space: nowrap;
+}
+#dashboard .overview-range button[aria-pressed="true"] { background: #3b4c57; color: #fff; }
+#dashboard .overview-range button:focus-visible { outline: 2px solid #c4f06c; outline-offset: 1px; }
+#dashboard .overview-reading { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; margin: 12px 0 14px; }
+#dashboard .overview-reading strong {
+    font-family: "Segoe UI Variable Display","Segoe UI",sans-serif;
+    color: #f8fafb;
+    font-size: clamp(36px,4vw,52px);
+    font-weight: 570;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+#dashboard .overview-reading span { font-size: 13px; color: #c2cbd1; }
+#dashboard .overview-plot {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    column-gap: 10px;
+    row-gap: 6px;
+    margin-top: auto;
+}
+#dashboard .overview-chart-body {
+    position: relative;
+    height: 64px;
+    background-image: linear-gradient(to bottom, rgba(200,220,228,.16) 1px, transparent 1px),
+                      linear-gradient(to right, rgba(200,220,228,.055) 1px, transparent 1px);
+    background-size: 100% 50%, 10% 100%;
+    border-bottom: 1px solid #4a5a63;
+}
+#overview-trace { display: block; height: 100%; width: 100%; overflow: visible; }
+#overview-latest {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    background: #d3f894;
+    box-shadow: 0 0 0 3px #c4f06c25;
+}
+#overview-plot-state {
+    position: absolute;
+    top: 48%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 1px 7px 1px 0;
+    color: #c2cdd2;
+    background: var(--ov-navy);
+}
+#dashboard :is(.overview-xaxis,.overview-yaxis) {
+    display: flex;
+    justify-content: space-between;
+    color: #b6c4cd;
+    font-size: 11.5px;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+#dashboard .overview-yaxis { flex-direction: column; align-items: end; justify-content: space-between; }
+#dashboard .overview-server {
+    padding: 18px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+#dashboard .overview-icon-button {
+    display: grid;
+    place-items: center;
+    min-height: 30px;
+    width: 30px;
+    padding: 5px;
+    box-shadow: none;
+    border: 1px solid var(--ov-line);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ov-muted);
+}
+#dashboard .overview-icon-button:hover { color: var(--ov-blue); border-color:#a9b8d3; }
+#dashboard :is(.overview-icon-button,.overview-more,.overview-disk) svg { width: 16px; height: 16px; flex: none; }
+#dashboard .overview-gauge { font-size: 13px; line-height: 1.35; }
+#dashboard .overview-gauge strong,#dashboard .overview-disk strong { font-variant-numeric:tabular-nums; font-weight: 650; }
+#dashboard .overview-gauge meter {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    margin-top: 7px;
+    background: #edf0f3;
+    border: 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+#dashboard .overview-gauge meter::-webkit-meter-bar { border: 0; background: #edf0f3; height:5px; border-radius: 5px; }
+#dashboard .overview-gauge meter::-webkit-meter-optimum-value { background: #5679c7; border-radius:5px; }
+#dashboard .overview-gauge meter::-moz-meter-bar { background: #5679c7; border-radius: 5px; }
+#dashboard .overview-gauge #overview-memory-meter::-webkit-meter-optimum-value { background:#739288; }
+#dashboard .overview-gauge #overview-memory-meter::-moz-meter-bar { background:#739288; }
+#dashboard .overview-disk {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 11px;
+    border-top: 1px solid var(--ov-line);
+    font-size: 13px;
+}
+#dashboard .overview-disk svg { color: #71818a; }
+#dashboard .overview-disk strong { margin-left: auto; }
+#dashboard .overview-metrics {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+    margin: 14px 0 22px;
+}
+#dashboard .overview-kpi { padding: 15px 18px; font-variant-numeric: tabular-nums; }
+#dashboard .overview-kpi>div { color: var(--ov-muted); font-weight: 550; font-size: 13px; }
+#dashboard .overview-kpi svg { width: 16px; height:16px; color:#71839a; flex:none; }
+#dashboard .overview-kpi strong {
+    display: block;
+    margin: 10px 0 5px;
+    font-family: "Segoe UI Variable Display","Segoe UI",sans-serif;
+    font-size: clamp(23px,2.2vw,32px);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+}
+#dashboard .overview-kpi small { font-size: 12px; color: var(--ov-muted); }
+#dashboard .overview-sequences { overflow: hidden; margin-bottom: 20px; }
+#dashboard .overview-sequences>.overview-section-title { padding: 13px 19px; border-bottom: 1px solid var(--ov-line); }
+#dashboard .overview-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ov-blue);
+    padding: 5px;
+    min-height: 30px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    font-size: 13px;
+}
+#dashboard .overview-more:hover { text-decoration: underline; }
+#dashboard .overview-sequence {
+    display: grid;
+    grid-template-columns: minmax(100px,1.6fr) minmax(62px,.55fr) minmax(60px,.8fr) minmax(78px,.55fr) 14px;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 20px;
+    border-bottom: 1px solid #e9edef;
+    color: inherit;
+    text-decoration: none;
+}
+#dashboard .overview-sequence:last-child { border-bottom: 0; }
+#dashboard .overview-sequence:hover { background: #f6f8fb; }
+#dashboard .overview-sequence:focus-visible { outline: 2px solid var(--ov-blue); outline-offset:-3px; }
+#dashboard .overview-seq-name { min-width:0; }
+#dashboard .overview-seq-name strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dashboard .overview-sequence small,.overview-empty p { color: var(--ov-muted); font-size: 13px; }
+#dashboard .overview-sequence .pill { justify-self: start; white-space: nowrap; }
+#dashboard .overview-completion { max-width: 138px; }
+#dashboard .overview-completion progress { display:block; appearance:none; width:100%; height:4px; border:0; border-radius:4px; background:#ecf0f3; margin-top:5px; }
+#dashboard .overview-completion progress::-webkit-progress-bar { background:#ecf0f3; border-radius:4px; }
+#dashboard .overview-completion progress::-webkit-progress-value { background:#7393cd; border-radius:4px; }
+#dashboard .overview-completion progress::-moz-progress-bar { background:#7393cd; border-radius:4px; }
+#dashboard .overview-seq-rate { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
+#dashboard .overview-chevron { text-align:right; color:#79858d; font-size:23px; }
+#dashboard .overview-empty { padding: 18px 20px 20px; }
+#dashboard .overview-empty strong { color:var(--ov-ink); font-weight:550; font-size:14px; }
+#dashboard .overview-empty p { margin-top:4px; }
+#dashboard .activity { margin:0; }
+#dashboard [hidden] { display:none !important; }
+@container (max-width: 680px) {
+    #dashboard .overview-top { grid-template-columns: minmax(0,1.65fr) minmax(208px,1fr); gap:12px; }
+    #dashboard .overview-trend { padding: 16px; }
+    #dashboard .overview-server { padding:14px; }
+    #dashboard .overview-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #dashboard .overview-sequence { gap:10px; }
+}
+@container (max-width: 540px) {
+    #dashboard .overview-top { grid-template-columns: minmax(0,1fr); }
+    #dashboard .overview-server { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; }
+    #dashboard .overview-server>.overview-section-title,#dashboard .overview-disk { grid-column: 1 / -1; }
+    #dashboard .overview-chart-body { height: 66px; }
+    #dashboard .overview-kpi { padding: 13px 14px; }
+    #dashboard .overview-sequence { grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; padding:12px 14px; }
+    #dashboard .overview-seq-name { grid-column:1; grid-row:1; }
+    #dashboard .overview-sequence .pill { justify-self:end; }
+    #dashboard .overview-completion { max-width:140px; }
+    #dashboard .overview-seq-rate { white-space: normal; }
+    #dashboard .overview-chevron { display:none; }
+}

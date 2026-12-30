@@ -1,0 +1,20 @@
+{
+  "api": 1,
+  "kind": "channel",
+  "id": "bsc_demo",
+  "version": "1.0.0",
+  "name": "Binary symmetric channel",
+  "parameters": [
+    {
+      "key": "p",
+      "type": "number",
+      "min": 0.000001,
+      "max": 0.499999,
+      "default": 0.1,
+      "label": "交叉概率",
+      "label_en": "Crossover probability",
+      "help": "按位独立翻转，忽略 Eb/N₀ 参数。",
+      "help_en": "Independent flips. The channel ignores Eb/N₀."
+    }
+  ]
+}

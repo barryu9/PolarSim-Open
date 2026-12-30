@@ -1,0 +1,83 @@
+{
+  "version": "3.1.1",
+  "schema_version": 1,
+  "construction_convention": "causal_GF2_F_kronecker_power_optional_output_bit_reversal",
+  "legacy_code_identity_preserved_when_new_flags_disabled": true,
+  "native_kernels": {
+    "_scl_extended_cpp.cp312-win_amd64.pyd": "3b2153edfe115f1eb41ace2b15a552ca3112867ba72ac3ee3fbaf3c8f90e5413",
+    "_scl_fer_fast_cpp.cp312-win_amd64.pyd": "0395e9a6af284ab201e6489afd529e5084d20e69a77ee5f94b77521b7ba62e50",
+    "_scl_metrics_cpp.cp312-win_amd64.pyd": "d405d9b0791d8716037d5c39f69749ad1121620114cec9d999c103e04fabf934",
+    "_scl_diagnostics_cpp.cp312-win_amd64.pyd": "909b8724f65c9418339d4e78ddb9d1bcba79ae803f2b24ed39682c4be31d924b"
+  },
+  "metrics_source_sha256": "db63f8ee764693af4cb666c7f623147ff21739edf1cc1967a8493c6e68ec05ca",
+  "ber_definition": "Net payload with FEC. Transmitted N bits without waveform filler for hard_bits. Missing legacy BER remains unknown.",
+  "fresh_install_code_count": 0,
+  "code_sources": "User JSON import, Z matrix import, or integrated generator",
+  "diagnostics_source_sha256": "52ab8ca3bd114082396283a67096108f2da704894276e15110b405f37420e41f",
+  "diagnostics_definition": "all-zero first pruning bit, terminal competition, exact supplied-channel-LLR final-list legal candidate likelihood ratios; errors only; known-CSI flat fading supported",
+  "ebch_template": {
+    "reference": "10.1109/JSAC.2015.2504269",
+    "basis": "fixed polynomial basis, no basis optimization",
+    "distance": "homogeneous moment-check lower bound, not exact dmin",
+    "schema_version": 1
+  },
+  "reference_llr_v1": {
+    "source_sha256": {
+      "reference_v1.py": "af09cc64e1557f4eec1f679d804f4e454dc0ef11248513ad47ba6793f0fd9264",
+      "linear_codes.py": "54795b36fa7901070b70f60f060367a7447a751c5ce5a550bc109a637f0c71c7"
+    },
+    "depends_on": "iq_chain_v1",
+    "source": "PCG64 message stream or zero / one message / zero word",
+    "llr": "positive favours zero, fixed sign flips at zero-based indices"
+  },
+  "iq_chain_v1": {
+    "sampler": "iq_chain_v1",
+    "source_sha256": {
+      "signal_chain_v1.py": "7b7099967610f5d95295210766e8696f4f5f12a636a21404356bcaf90dbd32d0",
+      "signal_codec_v1.py": "9371878a7cb621fe8c6353b5c3519d9c267c1e433761d0394c853b4611ce402a",
+      "waveform_v1.py": "511a8ba310cef9e066d1858fd08477deabd5cf05ed2b0d4bb2125be28ae0ffbd"
+    },
+    "framing": "independent uniform payload, random fill, prefix overhead in total energy",
+    "ebn0": "declared per-frame energy / net payload / complex noise variance",
+    "ber": "net payload after FEC, transmitted bits excluding waveform filler for hard_bits"
+  },
+  "channels": {
+    "models": [
+      "awgn",
+      "rayleigh",
+      "rician",
+      "shadowed_rician",
+      "nakagami"
+    ],
+    "sampler": "flat_coherent_iq_v2",
+    "sampler_sha256": "6c75273a8636840b40c06529222073fce7484df3898b90611a401d993f72a7fe",
+    "normalization": "unit mean power across the distribution, never per frame",
+    "csi": "perfect",
+    "modulation": [
+      "BPSK",
+      "Gray QPSK"
+    ],
+    "frames": "independent frames or internally continuous independent episodes",
+    "legacy_awgn_stream_unchanged": true,
+    "references": [
+      "https://web.njit.edu/~abdi/conf%20papers%20before%202007/icc01fullAliAbdi.pdf",
+      "https://www.mathworks.com/help/comm/ug/fading-channels.html",
+      "https://www.mathworks.com/help/stats/nakagami-distribution.html",
+      "https://www.mathworks.com/help/comm/ref/comm.ricianchannel-system-object.html",
+      "https://uk.mathworks.com/help/comm/ug/phase-modulation.html",
+      "https://arxiv.org/abs/0907.3740"
+    ],
+    "legacy_sampler": "flat_coherent_bpsk_v1",
+    "legacy_sampler_sha256": "fd60e403a37d7455003d63b23dc7c8ded6bd422f04ff41892b80dd139b09ef70",
+    "frequency_compensation": "perfect",
+    "temporal_models": [
+      "finite Gaussian SoS Jakes angular quadrature",
+      "Nakagami Gaussian copula envelope"
+    ],
+    "correlated_fer_confidence": "complete independent episode FER; Maurer/Pontil Theorem4 + alpha/[n(n+1)] two-tailed union bound",
+    "legacy_v1_source_unchanged": true
+  },
+  "new_chunk_format": "PLRSEG01",
+  "legacy_chunks": "original JSON/NPZ or verified packed prefix with optional original retention; resume appends regular segments",
+  "new_temporal_stop": "complete_episode_v1"
+}

@@ -1,0 +1,29 @@
+#frame-dialog, #restore-review { width:min(540px,calc(100% - 24px)); }
+#frame-dialog :is(strong,small,span), #restore-review, #backup-job-list, .archive-card { overflow-wrap:anywhere; min-width:0; white-space:normal; }
+.archive-meta { margin:5px 0 16px; font-size:13px; color:#596c81; }
+.archive-options { display:grid; min-width:0; border:0; margin:0; padding:0; gap:9px; }
+.archive-options legend { font-size:12px; margin-bottom:8px; }
+.archive-options label,.archive-card { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border:1px solid #dbe3ed; border-radius:10px; }
+.archive-options label { cursor:pointer; flex-direction:row; }
+.archive-options label:has(input:checked) { background:#f3f8ff; border-color:#7297d6; }
+.archive-options small,.archive-card small { display:block; color:#536880; font-weight:400; margin-top:4px; line-height:1.6; }
+#frame-dialog .archive-options input[type=radio] { flex:0 0 16px; width:16px; min-width:16px; height:16px; min-height:16px; margin:3px 0 0; padding:0; accent-color:#2755cc; }
+.archive-options label span { flex:1 1 auto; line-height:1.5; }
+.archive-options label+label { margin-top:0; }
+#frame-dialog .dialog-body { line-height:1.6; }
+#frame-dialog .archive-options + p { margin-top:12px; }
+#frame-dialog .archive-ok { margin-bottom:12px; }
+.archive-card a { font-weight:600; color:#2353b9; text-underline-offset:3px; }
+.archive-card { flex-direction:column; gap:3px; }
+.archive-card a { margin-top:9px; }
+#archive-warning { background:#fff5f4; padding:14px; color:#9e3130; border-radius:9px; }
+#archive-warning label { margin-top:10px; }
+#archive-progress { width:100%; margin:10px 0; }
+.archive-ok { color:#08714e; }
+#frame-dialog .dialog-footer { flex-wrap:wrap; }
+#storage-status { margin:10px 0 0; }
+#storage-status .archive-meta { margin:5px 0; }
+#storage-status strong { font-weight:600; }
+#storage-status summary { cursor:pointer; }
+#backup-job-list .form-pad { max-width:100%; }
+#backup-job-list code { font-size:11px; display:block; overflow-wrap:anywhere; white-space:normal; color:#496383; margin-bottom:9px; }

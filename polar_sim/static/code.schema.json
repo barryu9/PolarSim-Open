@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PolarSim code definition v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "description",
+    "created_at",
+    "family",
+    "N",
+    "K",
+    "payload",
+    "rate",
+    "profile",
+    "support",
+    "crc",
+    "profile_hash",
+    "support_hash",
+    "code_hash"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^(polar|pac|polar_subcode|ldpc|binary_linear|x_[a-z][a-z0-9_]{0,43})$"
+    },
+    "frozen_convention": {
+      "const": "causal_linear_GF2_missing_is_zero"
+    },
+    "N": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16384
+    },
+    "K": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "payload": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "profile": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 16383
+      }
+    },
+    "support": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        }
+      }
+    },
+    "crc": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "width",
+            "polynomial"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "polynomial": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]+$",
+              "description": "包含最高次项和常数项，非反射，初值/终值异或均为零，例如 CRC8 为 0x107"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pac_generator": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16384,
+      "prefixItems": [
+        {
+          "const": 1
+        }
+      ],
+      "items": {
+        "enum": [
+          0,
+          1
+        ]
+      }
+    },
+    "systematic": {
+      "type": "boolean",
+      "default": false,
+      "description": "系统编码；消息（含 CRC）等于指定输出码位"
+    },
+    "bit_reversal": {
+      "type": "boolean",
+      "default": false,
+      "description": "输出码位二进制索引反序排列；不翻转 0/1"
+    },
+    "systematic_positions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 16383
+      }
+    },
+    "profile_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "support_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "code_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "uniqueItems": true,
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        }
+      }
+    },
+    "rank": {
+      "type": "integer"
+    },
+    "edges": {
+      "type": "integer"
+    },
+    "definition": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "pac"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "pac_generator"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "enum": [
+              "polar",
+              "pac",
+              "polar_subcode"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "frozen_convention"
+        ],
+        "properties": {
+          "N": {
+            "type": "integer",
+            "enum": [
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384
+            ]
+          },
+          "profile": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "enum": [
+              "ldpc",
+              "binary_linear"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "checks",
+          "systematic_positions",
+          "rank",
+          "edges"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "pattern": "^x_"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "definition"
+        ]
+      }
+    }
+  ],
+  "description": "极化码沿用因果约束定义。二元线性码使用稀疏校验行，自定义码族使用 x_ 前缀与 definition。"
+}
